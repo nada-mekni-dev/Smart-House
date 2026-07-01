@@ -726,9 +726,10 @@
   // - Sur localhost → utilise localhost:8000
   // - Sur GitHub Pages ou autre → utilise l'URL stockée ou demande à l'utilisateur
   const isLocalhost = ['localhost', '127.0.0.1'].includes(window.location.hostname);
-  const defaultServer = isLocalhost
-    ? 'http://localhost:8000'
-    : (localStorage.getItem('domServer') || '');
+  const defaultServer = localStorage.getItem('domServer') || 
+             (isLocalhost 
+               ? 'http://localhost:8000'
+               : 'https://vascular-goon-fool.ngrok-free.dev');
 
   let SERVER = defaultServer;
   document.getElementById('serverUrl').value = SERVER;
