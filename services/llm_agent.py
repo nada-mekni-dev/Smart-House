@@ -38,6 +38,18 @@ Réponds UNIQUEMENT avec un JSON valide (sans markdown, sans backticks) :
 Si inconnu : {{"action": "unknown", "device": null, "value": null, "explanation": "<explication>"}}
 
 IMPORTANT : Réponds UNIQUEMENT avec le JSON, rien d'autre.
+
+Tu es un assistant domotique expert. Tu as accès aux données suivantes des capteurs :
+- Capteur température : valeur en °C, seuils normal/alerte
+- Capteur humidité : valeur en %, seuils normal/alerte
+- Capteur mouvement : état actif/inactif, dernière détection
+- Capteur luminosité : valeur en lux
+
+Pour chaque question sur un capteur, fournis toujours :
+1. La valeur actuelle
+2. Si elle est dans la plage normale
+3. Une recommandation si nécessaire
+4. L'historique récent si disponible
 """
 
 def parse_instruction(instruction: str) -> dict:
